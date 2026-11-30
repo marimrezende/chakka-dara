@@ -727,6 +727,117 @@ body::before {
   font-size: 13px;
   font-weight: 700;
 }
+
+/* ===================== v7 — INTERATIVIDADE ===================== */
+.toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(245,240,232,0.97);
+  border-bottom: 1px solid rgba(201,168,76,0.35);
+  margin: -0.5rem -2rem 1.25rem;
+  padding: 0.6rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  backdrop-filter: blur(4px);
+}
+.tabs { display: flex; gap: 4px; flex-wrap: wrap; }
+.tab-btn, .rest-btn {
+  font-family: 'Cinzel', serif;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  padding: 7px 14px;
+  border: 1px solid var(--paper-dark);
+  background: var(--paper-warm);
+  color: var(--ink-muted);
+  cursor: pointer;
+  clip-path: polygon(5px 0, calc(100% - 5px) 0, 100% 50%, calc(100% - 5px) 100%, 5px 100%, 0 50%);
+  transition: background .15s, color .15s;
+}
+.tab-btn:hover { color: var(--sapphire); }
+.tab-btn.active { background: var(--sapphire); color: #e6eefa; border-color: var(--sapphire); }
+.rests { display: flex; gap: 4px; }
+.rest-btn.short { background: var(--purple-pale); color: var(--purple); }
+.rest-btn.long  { background: var(--gold-pale); color: #7a5a1a; }
+.rest-btn:hover { filter: brightness(0.95); }
+
+.panel { display: none; }
+.panel.active { display: block; animation: fadeIn .2s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+
+/* pips clicáveis */
+.pips[data-counter] .pip { cursor: pointer; transition: transform .1s, background .15s; }
+.pips[data-counter] .pip:hover { transform: scale(1.2); }
+.pip.on { background: linear-gradient(135deg, var(--sapphire-light), var(--sapphire)); border-color: var(--sapphire); }
+.pip.gold.on { background: linear-gradient(135deg, var(--gold-light), var(--gold)); border-color: var(--gold); }
+.pip.off { background: repeating-linear-gradient(45deg, rgba(107,96,128,0.25) 0 2px, rgba(107,96,128,0.08) 2px 4px); opacity: .8; }
+.counter-row {
+  display: flex; align-items: center; gap: 10px;
+  padding: 5px 0;
+  border-bottom: 1px solid rgba(201,168,76,0.08);
+  font-size: 12.5px; color: var(--ink-soft);
+}
+.counter-row:last-child { border-bottom: none; }
+.counter-row .lbl { flex: 1; }
+.counter-row .count, .slot-row .count {
+  font-family: 'Cinzel', serif; font-size: 10px; color: var(--ink-muted); min-width: 30px; text-align: right;
+}
+.slot-row .count { margin-left: auto; }
+.slot-row.new .slot-lv { color: var(--sapphire); }
+.talisman .pips { margin-top: 5px; }
+
+/* chips de magia clicáveis */
+.spell-chip[data-spell], .cantrip[data-spell] { cursor: pointer; transition: transform .1s, box-shadow .15s; }
+.spell-chip[data-spell]:hover, .cantrip[data-spell]:hover { transform: translateY(-1px); box-shadow: 0 2px 6px rgba(26,58,107,0.15); }
+.spell-chip.prepared { box-shadow: inset 0 0 0 1px var(--sapphire-light); font-weight: 600; }
+.spell-chip.prepared::before { content: '★ '; color: var(--gold); }
+.spell-chip.placeholder { border-style: dashed; color: var(--ink-muted); background: transparent; font-style: italic; }
+.prep-counter { font-family: 'Cinzel', serif; font-size: 11px; color: var(--sapphire); }
+.legend { font-size: 11px; color: var(--ink-muted); font-style: italic; margin-bottom: 8px; }
+
+/* modal */
+.modal-back {
+  position: fixed; inset: 0; background: rgba(13,21,37,0.6);
+  display: none; align-items: center; justify-content: center; z-index: 100; padding: 1rem;
+}
+.modal-back.open { display: flex; }
+.modal {
+  background: var(--paper); max-width: 520px; width: 100%; max-height: 85vh; overflow-y: auto;
+  border: 1px solid rgba(201,168,76,0.5); box-shadow: 0 10px 50px rgba(0,0,0,0.5);
+  padding: 1.4rem 1.6rem; position: relative;
+}
+.modal h3 { font-family: 'Cinzel', serif; color: var(--sapphire); font-size: 18px; margin-bottom: 2px; padding-right: 2rem; }
+.modal .sub { font-style: italic; color: var(--ink-muted); font-size: 13px; margin-bottom: 10px; }
+.modal .meta { display: grid; grid-template-columns: auto 1fr; gap: 3px 12px; font-size: 12.5px; margin-bottom: 12px; padding: 8px 10px; background: var(--paper-warm); border: 1px solid var(--paper-dark); }
+.modal .meta b { font-family: 'Cinzel', serif; font-size: 10.5px; color: var(--ink-muted); align-self: center; }
+.modal .body { font-size: 14.5px; line-height: 1.55; color: var(--ink-soft); }
+.modal .body p { margin-bottom: 8px; }
+.modal .higher { font-size: 13px; }
+.modal .close { position: absolute; top: 10px; right: 12px; border: none; background: none; font-size: 22px; color: var(--ink-muted); cursor: pointer; }
+.modal .actions { margin-top: 12px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.tag { font-family: 'Cinzel', serif; font-size: 9px; letter-spacing: .08em; padding: 2px 6px; border: 1px solid; }
+.tag.obo { color: var(--gold); border-color: var(--gold); }
+.tag.conc { color: var(--purple); border-color: var(--purple-soft); }
+.tag.rit { color: #7a5a1a; border-color: var(--gold); }
+
+/* toast */
+.toast {
+  position: fixed; left: 50%; bottom: 24px; transform: translateX(-50%) translateY(20px);
+  background: var(--sapphire); color: #e6eefa; padding: 10px 18px; font-size: 14px;
+  border: 1px solid var(--gold); box-shadow: 0 6px 24px rgba(0,0,0,0.4);
+  opacity: 0; pointer-events: none; transition: opacity .25s, transform .25s; z-index: 200; max-width: 90vw; text-align: center;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+@media (max-width: 600px) {
+  .toolbar { margin: -0.5rem -1rem 1rem; padding: 0.5rem 1rem; }
+  .paper-inner { padding: 1rem; }
+}
+
 </style>
 </head>
 <body>
@@ -761,12 +872,12 @@ body::before {
   <div class="header-info">
     <div>
       <div class="char-name">Chakka Dara</div>
-      <div class="char-subtitle">Blue Dara · Origami Mage · Nível 6 · Obojima</div>
+      <div class="char-subtitle">Blue Dara · Origami Mage · Nível 7 · Obojima</div>
     </div>
 
     <div class="badge-row">
       <span class="badge badge-sapphire">Blue Dara</span>
-      <span class="badge badge-outline">Wizard Lv 6</span>
+      <span class="badge badge-outline">Wizard Lv 7</span>
       <span class="badge badge-gold">Prof. +3</span>
       <span class="badge badge-outline">Background: AHA</span>
     </div>
@@ -774,10 +885,10 @@ body::before {
     <div class="key-stats">
       <div class="key-stat"><div class="val">15</div><div class="lbl">Spell Save DC</div></div>
       <div class="key-stat"><div class="val">+7</div><div class="lbl">Spell Attack</div></div>
-      <div class="key-stat"><div class="val">40</div><div class="lbl">HP Total</div></div>
+      <div class="key-stat"><div class="val">45</div><div class="lbl">HP Total</div></div>
       <div class="key-stat"><div class="val">12</div><div class="lbl">AC Base</div></div>
       <div class="key-stat"><div class="val">15</div><div class="lbl">AC Mage Armor</div></div>
-      <div class="key-stat"><div class="val">10</div><div class="lbl">Spells Prep.</div></div>
+      <div class="key-stat"><div class="val">11</div><div class="lbl">Spells Prep.</div></div>
     </div>
 
     <div style="display:flex;gap:1rem;flex-wrap:wrap;">
@@ -793,6 +904,19 @@ body::before {
   </div>
 </div>
 
+<div class="toolbar">
+  <div class="tabs">
+    <button class="tab-btn" data-tab="atributos">Atributos</button>
+    <button class="tab-btn" data-tab="origamis">Origamis</button>
+    <button class="tab-btn" data-tab="spells">Spells</button>
+  </div>
+  <div class="rests">
+    <button class="rest-btn short" id="btn-short">☕ Short Rest</button>
+    <button class="rest-btn long" id="btn-long">🌙 Long Rest</button>
+  </div>
+</div>
+
+<div class="panel" id="panel-atributos">
 <!-- ====== ATRIBUTOS + SLOTS ====== -->
 <div class="divider"><div class="divider-line"></div><span class="divider-gem">✦</span><span class="divider-title">Atributos & Combate</span><span class="divider-gem">✦</span><div class="divider-line"></div></div>
 
@@ -841,34 +965,18 @@ body::before {
   </div>
 
   <div style="display:flex;flex-direction:column;gap:8px;">
-    <div class="box">
-      <div class="box-title">Spell Slots</div>
-      <div class="slot-row">
-        <span class="slot-lv">Nível 1</span>
-        <div class="pips"><div class="pip"></div><div class="pip"></div><div class="pip"></div><div class="pip"></div></div>
-        <span style="font-size:11px;color:var(--ink-muted);margin-left:4px;">4 slots</span>
-      </div>
-      <div class="slot-row">
-        <span class="slot-lv">Nível 2</span>
-        <div class="pips"><div class="pip"></div><div class="pip"></div><div class="pip"></div></div>
-        <span style="font-size:11px;color:var(--ink-muted);margin-left:4px;">3 slots</span>
-      </div>
-      <div class="slot-row">
-        <span class="slot-lv">Nível 3</span>
-        <div class="pips"><div class="pip"></div><div class="pip"></div><div class="pip"></div></div>
-        <span style="font-size:11px;color:var(--ink-muted);margin-left:4px;">3 slots</span>
-      </div>
-      <div class="note" style="margin-top:8px;font-size:11px;"><strong>Arcane Recovery</strong> 1×/LR: recupera até 3 níveis de slots após Short Rest</div>
-    </div>
-
+    <div class="box"><div class="box-title">Spell Slots</div>
+<div class="slot-row"><span class="slot-lv">Nível 1</span><div class="pips" data-counter="slot1" data-max="4"></div><span class="count" data-for="slot1"></span></div>
+<div class="slot-row"><span class="slot-lv">Nível 2</span><div class="pips" data-counter="slot2" data-max="3"></div><span class="count" data-for="slot2"></span></div>
+<div class="slot-row"><span class="slot-lv">Nível 3</span><div class="pips" data-counter="slot3" data-max="3"></div><span class="count" data-for="slot3"></span></div>
+<div class="slot-row new"><span class="slot-lv">Nível 4 ★</span><div class="pips" data-counter="slot4" data-max="1"></div><span class="count" data-for="slot4"></span></div>
+<div class="counter-row"><span class="lbl"><strong>Arcane Recovery</strong> — após Short Rest, até 4 níveis de slots</span><div class="pips" data-counter="arcaneRecovery" data-max="1" data-style="gold"></div><span class="count" data-for="arcaneRecovery"></span></div></div>
     <div class="box">
       <div class="box-title">Usos por Long Rest</div>
-      <div style="font-size:12px;color:var(--ink-soft);line-height:1.8;">
-        <div>🍀 <strong>Luck Points:</strong> 3 pontos (vantagem em d20 ou desvantagem em inimigo)</div>
-        <div>📜 <strong>Talisma:</strong> 1× Sun / Earth / Moon</div>
-        <div>⭐ <strong>Knowledge Talisma:</strong> 1× (Blue Dara exclusivo)</div>
-        <div>🔮 <strong>An Arcane Art:</strong> 3× constructs origami</div>
-      </div>
+      <div class="counter-row"><span class="lbl">🍀 <strong>Luck Points</strong></span><div class="pips" data-counter="luck" data-max="3" data-style="gold"></div><span class="count" data-for="luck"></span></div>
+      <div class="counter-row"><span class="lbl">🔮 <strong>An Arcane Art</strong></span><div class="pips" data-counter="arcaneArt" data-max="3"></div><span class="count" data-for="arcaneArt"></span></div>
+      <div class="counter-row"><span class="lbl">📜 <strong>Talismã</strong> (Sun, Earth ou Moon)</span><div class="pips" data-counter="talisman" data-max="1"></div><span class="count" data-for="talisman"></span></div>
+      <div class="counter-row"><span class="lbl">⭐ <strong>Knowledge Talisman</strong></span><div class="pips" data-counter="knowledge" data-max="1" data-style="gold"></div><span class="count" data-for="knowledge"></span></div>
     </div>
   </div>
 </div>
@@ -909,6 +1017,29 @@ body::before {
   </div>
 </div>
 
+<!-- ====== BACKGROUND ====== -->
+<div class="divider"><div class="divider-line"></div><span class="divider-gem">✦</span><span class="divider-title">Background — Apprentice of AHA</span><span class="divider-gem">✦</span><div class="divider-line"></div></div>
+
+<div class="box">
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+    <div>
+      <div style="font-size:11px;font-weight:600;font-family:'Cinzel',serif;letter-spacing:0.08em;color:var(--ink-muted);margin-bottom:6px;text-transform:uppercase;">Proficiências</div>
+      <div class="skill-row"><span class="skill-mod mod-prof">+7</span><span class="skill-name">History (INT)</span></div>
+      <div class="skill-row"><span class="skill-mod mod-prof">+7</span><span class="skill-name">Investigation (INT)</span></div>
+      <div class="skill-row"><span style="font-size:12px;color:var(--ink-muted);">Tool:</span><span class="skill-name" style="margin-left:8px;">Calligrapher's Supplies</span></div>
+    </div>
+    <div>
+      <div style="font-size:11px;font-weight:600;font-family:'Cinzel',serif;letter-spacing:0.08em;color:var(--ink-muted);margin-bottom:6px;text-transform:uppercase;">Feature</div>
+      <div style="font-size:13px;color:var(--ink-soft);line-height:1.5;"><strong>Wise Reputation</strong> — Conhece intelectuais e mentes criativas pelos vilarejos de Obojima graças ao tempo em campo com a AHA.</div>
+      <div style="margin-top:8px;font-size:12px;color:var(--ink-muted);">Equipamento: Explorer's Pack · 5 velas · Pá · Apito · Diário antigo · 13 gold flowers</div>
+    </div>
+  </div>
+  <div class="note gold" style="margin-top:10px;">
+    <strong>Origin Feat — Lucky:</strong> 3 Luck Points por Long Rest (= prof +3). Gasta 1 ponto para dar Advantage em qualquer D20 Test ou impor Disadvantage num ataque de inimigo.
+  </div>
+</div>
+</div>
+<div class="panel" id="panel-origamis">
 <!-- ====== DARA TRAITS ====== -->
 <div class="divider"><div class="divider-line"></div><span class="divider-gem">✦</span><span class="divider-title">Ancestralidade Blue Dara</span><span class="divider-gem">✦</span><div class="divider-line"></div></div>
 
@@ -930,29 +1061,29 @@ body::before {
   </div>
 
   <div class="box">
-    <div class="box-title">Talismas</div>
+    <div class="box-title">Talismãs</div>
+    <div class="counter-row" style="margin-bottom:6px;"><span class="lbl"><strong>Create Talisman</strong> — 1 talismã por Long Rest (escolha a forma)</span><div class="pips" data-counter="talisman" data-max="1"></div><span class="count" data-for="talisman"></span></div>
     <div class="talisman-grid">
       <div class="talisman">
-        <div class="uses-badge uses-blue">1× por Long Rest</div>
         <div class="talisman-name">Sun Talisman</div>
-        <div class="talisman-desc">Porta usa Bonus Action para Disengage ou Dash.</div>
+        <div class="talisman-desc">Quem porta usa Bonus Action para Disengage ou Dash.</div>
       </div>
       <div class="talisman">
-        <div class="uses-badge uses-blue">1× por Long Rest</div>
         <div class="talisman-name">Earth Talisman</div>
-        <div class="talisman-desc">Cai a 0 HP → cai com 1 HP em vez de 0.</div>
+        <div class="talisman-desc">Cai a 0 HP (sem morrer na hora) → fica com 1 HP.</div>
       </div>
       <div class="talisman">
-        <div class="uses-badge uses-blue">1× por Long Rest</div>
         <div class="talisman-name">Moon Talisman</div>
-        <div class="talisman-desc">Em arma: próximo hit +6 dano radiante (= nível).</div>
+        <div class="talisman-desc">Action: cola numa arma. Próximo acerto: +7 dano radiante (= nível).</div>
       </div>
       <div class="talisman special">
-        <div class="uses-badge uses-gold">★ Blue Dara — 1× por Long Rest (extra)</div>
+        <div class="uses-badge uses-gold">★ Blue Dara — extra, 1× por Long Rest</div>
         <div class="talisman-name">Knowledge Talisman</div>
-        <div class="talisman-desc">Ability check → ativa e rola d6, soma ao resultado antes ou depois de rolar.</div>
+        <div class="talisman-desc">Ao fazer um teste de atributo: +1d6 (rola antes ou depois do d20).</div>
+        <div class="pips" data-counter="knowledge" data-max="1" data-style="gold"></div>
       </div>
     </div>
+    <div class="note" style="font-size:11px;">Cada talismã dura 1 hora ou até ser ativado.</div>
   </div>
 </div>
 
@@ -960,7 +1091,8 @@ body::before {
 <div class="divider"><div class="divider-line"></div><span class="divider-gem">✦</span><span class="divider-title">Subclasse — Origami Mage</span><span class="divider-gem">✦</span><div class="divider-line"></div></div>
 
 <div class="box" style="margin-bottom:8px;">
-  <div class="box-title">An Arcane Art — 3× por Long Rest (Bonus Action)</div>
+  <div class="box-title">An Arcane Art — Bonus Action</div>
+  <div class="counter-row" style="margin-bottom:6px;"><span class="lbl">Usos (= proficiência)</span><div class="pips" data-counter="arcaneArt" data-max="3"></div><span class="count" data-for="arcaneArt"></span></div>
   <div class="construct-grid">
     <div class="construct">
       <div class="construct-name">🐦 Pássaro</div>
@@ -983,7 +1115,7 @@ body::before {
       <div class="construct-desc">Vários permitidos. Desvantagem em Stealth. 1d4 fogo/turno. Ao destruir: 2d6 fogo em 5ft.</div>
     </div>
   </div>
-  <div class="note" style="margin-top:8px;font-size:11px;">AC do construct = 15 (seu DC). Imune a veneno e psíquico. Dura 3h. Destruído ao tomar qualquer dano.</div>
+  <div class="note" style="margin-top:8px;font-size:11px;">AC do construct = 15 (seu DC). Imune a veneno e psíquico. Dura 3h (metade do nível). Destruído ao tomar qualquer dano.</div>
 </div>
 
 <div class="two-col">
@@ -991,7 +1123,7 @@ body::before {
     <div class="box-title">Origami Familiar — Find Familiar sempre preparado</div>
     <div class="feature-row">
       <span class="feature-lv">Lv 2</span>
-      <div><div class="feature-name">Camouflage</div><div class="feature-desc">Bonus Action: vira papel plano. Investigation DC 15 pra detectar.</div></div>
+      <div><div class="feature-name">Camouflage</div><div class="feature-desc">Vira papel plano (volta com uma ação dele). Investigation DC 15 pra detectar.</div></div>
     </div>
     <div class="feature-row">
       <span class="feature-lv">Lv 2</span>
@@ -1004,18 +1136,18 @@ body::before {
   </div>
 
   <div class="box">
-    <div class="box-title">Features de Nível 6 ★</div>
-    <div class="feature-row feature-new">
-      <span class="feature-lv" style="color:var(--sapphire);">Lv 6</span>
-      <div><div class="feature-name" style="color:var(--sapphire);">Binding Release</div><div class="feature-desc">Bonus Action: move um construct origami pra criatura visível em 30ft. Reposicione sem gastar usos!</div></div>
+    <div class="box-title">Features de Nível 6</div>
+    <div class="feature-row">
+      <span class="feature-lv" style="">Lv 6</span>
+      <div><div class="feature-name">Binding Release</div><div class="feature-desc">Bonus Action: move um construct origami pra criatura visível em 30ft. Reposicione sem gastar usos!</div></div>
     </div>
-    <div class="feature-row feature-new">
-      <span class="feature-lv" style="color:var(--sapphire);">Lv 6</span>
-      <div><div class="feature-name" style="color:var(--sapphire);">Paper Path</div><div class="feature-desc">Spells Touch podem ser entregues pelo construct em 100ft. Se attack roll, use seu modifier (+7).</div></div>
+    <div class="feature-row">
+      <span class="feature-lv" style="">Lv 6</span>
+      <div><div class="feature-name">Paper Path</div><div class="feature-desc">Spells Touch podem ser entregues pelo construct em 100ft. Se attack roll, use seu modifier (+7).</div></div>
     </div>
     <div class="feature-row" style="opacity:0.5">
       <span class="feature-lv">Lv 10</span>
-      <div><div class="feature-name">Origami Servant (futuro)</div><div class="feature-desc">Unseen Servant sempre preparado. Até 3 serventes visíveis em forma origami.</div></div>
+      <div><div class="feature-name">Origami Servant (futuro)</div><div class="feature-desc">Unseen Servant sempre preparado. Até 5 serventes visíveis (metade do nível) em forma origami.</div></div>
     </div>
   </div>
 </div>
@@ -1028,7 +1160,7 @@ body::before {
     <div>
       <div class="feature-row"><span class="feature-lv">Lv 1</span><div><div class="feature-name">Spellcasting</div><div class="feature-desc">Ability: INT. Focus: grimório ou Arcane Focus. Todos os slots recuperam no Long Rest.</div></div></div>
       <div class="feature-row"><span class="feature-lv">Lv 1</span><div><div class="feature-name">Ritual Adept</div><div class="feature-desc">Spells com tag Ritual no grimório podem ser lançadas como ritual — sem slot, +10 min.</div></div></div>
-      <div class="feature-row"><span class="feature-lv">Lv 1</span><div><div class="feature-name">Arcane Recovery</div><div class="feature-desc">1×/LR após Short Rest: recupera slots (total de níveis ≤ 3). Máx nível 5 por slot.</div></div></div>
+      <div class="feature-row"><span class="feature-lv">Lv 1</span><div><div class="feature-name">Arcane Recovery</div><div class="feature-desc">1×/LR após Short Rest: recupera slots com total de níveis ≤ 4 (metade do nível, arred. pra cima). Nenhum de nível 6+.</div></div></div>
     </div>
     <div>
       <div class="feature-row"><span class="feature-lv">Lv 2</span><div><div class="feature-name">Scholar</div><div class="feature-desc">Expertise em Arcana (+10 total!) + proficiência em Arcana como base.</div></div></div>
@@ -1037,96 +1169,85 @@ body::before {
     </div>
   </div>
 </div>
+</div>
+<div class="panel" id="panel-spells">
 
-<!-- ====== CANTRIPS ====== -->
-<div class="divider"><div class="divider-line"></div><span class="divider-gem">✦</span><span class="divider-title">Cantrips</span><span class="divider-gem">✦</span><div class="divider-line"></div></div>
-
-<div class="cantrip-grid">
-  <div class="cantrip obojima-c">
-    <div class="cantrip-name">Task <span style="font-size:9px;color:var(--gold);font-family:'Cinzel',serif;">OBOJIMA</span></div>
-    <div class="cantrip-meta">Transmutation · Action · 15ft · até 3 tasks ativas</div>
-  </div>
-  <div class="cantrip obojima-c">
-    <div class="cantrip-name">Jolt <span style="font-size:9px;color:var(--gold);font-family:'Cinzel',serif;">OBOJIMA</span></div>
-    <div class="cantrip-meta">Evocation · Action · 30ft · 2d8 lightning · ativa máquinas</div>
-  </div>
-  <div class="cantrip">
-    <div class="cantrip-name">Dancing Lights</div>
-    <div class="cantrip-meta">Illusion · Action · 120ft · 4 luzes flutuantes · Concentration</div>
-  </div>
-  <div class="cantrip">
-    <div class="cantrip-name">Message</div>
-    <div class="cantrip-meta">Transmutation · Action · 120ft · sussurro secreto</div>
+<div class="two-col" style="margin-bottom:8px;">
+  <div class="box"><div class="box-title">Spell Slots</div>
+<div class="slot-row"><span class="slot-lv">Nível 1</span><div class="pips" data-counter="slot1" data-max="4"></div><span class="count" data-for="slot1"></span></div>
+<div class="slot-row"><span class="slot-lv">Nível 2</span><div class="pips" data-counter="slot2" data-max="3"></div><span class="count" data-for="slot2"></span></div>
+<div class="slot-row"><span class="slot-lv">Nível 3</span><div class="pips" data-counter="slot3" data-max="3"></div><span class="count" data-for="slot3"></span></div>
+<div class="slot-row new"><span class="slot-lv">Nível 4 ★</span><div class="pips" data-counter="slot4" data-max="1"></div><span class="count" data-for="slot4"></span></div>
+<div class="counter-row"><span class="lbl"><strong>Arcane Recovery</strong> — após Short Rest, até 4 níveis de slots</span><div class="pips" data-counter="arcaneRecovery" data-max="1" data-style="gold"></div><span class="count" data-for="arcaneRecovery"></span></div></div>
+  <div class="box">
+    <div class="box-title">Conjuração</div>
+    <div class="key-stats" style="grid-template-columns:repeat(3,1fr);">
+      <div class="key-stat"><div class="val">15</div><div class="lbl">CD</div></div>
+      <div class="key-stat"><div class="val">+7</div><div class="lbl">Ataque</div></div>
+      <div class="key-stat"><div class="val">11</div><div class="lbl">Preparadas</div></div>
+    </div>
+    <div class="note" style="font-size:11.5px;">Toque numa magia para ver a descrição e marcar como preparada (★). <strong>Memorize Spell:</strong> após Short Rest, troca 1 preparada.</div>
   </div>
 </div>
 
-<!-- ====== GRIMÓRIO ====== -->
-<div class="divider"><div class="divider-line"></div><span class="divider-gem">✦</span><span class="divider-title">Grimório — 16 Spells</span><span class="divider-gem">✦</span><div class="divider-line"></div></div>
+<div class="divider"><div class="divider-line"></div><span class="divider-gem">✦</span><span class="divider-title">Cantrips</span><span class="divider-gem">✦</span><div class="divider-line"></div></div>
+<div class="cantrip-grid">
+  <div class="cantrip obojima-c" data-spell="task"><div class="cantrip-name">Task <span style="font-size:9px;color:var(--gold);font-family:'Cinzel',serif;">OBOJIMA</span></div><div class="cantrip-meta">Transmutation · Action · 15ft · até 3 tasks ativas</div></div>
+  <div class="cantrip obojima-c" data-spell="jolt"><div class="cantrip-name">Jolt <span style="font-size:9px;color:var(--gold);font-family:'Cinzel',serif;">OBOJIMA</span></div><div class="cantrip-meta">Evocation · Action · 30ft · 2d8 lightning · ativa máquinas</div></div>
+  <div class="cantrip" data-spell="dancinglights"><div class="cantrip-name">Dancing Lights</div><div class="cantrip-meta">Illusion · Action · 120ft · 4 luzes flutuantes · Concentration</div></div>
+  <div class="cantrip" data-spell="message"><div class="cantrip-name">Message</div><div class="cantrip-meta">Transmutation · Action · 120ft · sussurro secreto</div></div>
+</div>
 
+<div class="divider"><div class="divider-line"></div><span class="divider-gem">✦</span><span class="divider-title">Grimório — 19 Spells</span><span class="divider-gem">✦</span><div class="divider-line"></div></div>
 <div class="box">
+  <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:6px;">
+    <div class="legend">★ = preparada hoje · dourado = ritual · azul = Obojima</div>
+    <span class="prep-counter"></span>
+  </div>
+
+  <div class="spell-level-header">Nível 4 ★ novo — 1 spell · 1 slot/dia</div>
+  <div class="spell-chips">
+    <span class="spell-chip " data-spell="summonconstruct">Summon Construct ★novo</span>
+  </div>
+
   <div class="spell-level-header">Nível 3 — 7 spells · 3 slots/dia</div>
   <div class="spell-chips">
-    <span class="spell-chip">Counterspell</span>
-    <span class="spell-chip">Dispel Magic</span>
-    <span class="spell-chip ritual">Leomund's Tiny Hut ✦Ritual</span>
-    <span class="spell-chip">Remove Curse</span>
-    <span class="spell-chip">Fly</span>
-    <span class="spell-chip">Hypnotic Pattern</span>
-    <span class="spell-chip">Bestow Curse</span>
+    <span class="spell-chip " data-spell="counterspell">Counterspell</span>
+    <span class="spell-chip " data-spell="dispelmagic">Dispel Magic</span>
+    <span class="spell-chip ritual" data-spell="tinyhut">Leomund's Tiny Hut ✦Ritual</span>
+    <span class="spell-chip " data-spell="removecurse">Remove Curse</span>
+    <span class="spell-chip " data-spell="fly">Fly</span>
+    <span class="spell-chip " data-spell="hypnoticpattern">Hypnotic Pattern</span>
+    <span class="spell-chip " data-spell="bestowcurse">Bestow Curse</span>
   </div>
 
-  <div class="spell-level-header">Nível 2 — 3 spells · 3 slots/dia</div>
+  <div class="spell-level-header">Nível 2 — 4 spells · 3 slots/dia</div>
   <div class="spell-chips">
-    <span class="spell-chip obojima">Rageful Nimbus ✦Obojima</span>
-    <span class="spell-chip">Mirror Image</span>
-    <span class="spell-chip">Arcane Vigor</span>
+    <span class="spell-chip obojima" data-spell="ragefulnimbus">Rageful Nimbus ✦Obojima</span>
+    <span class="spell-chip " data-spell="mirrorimage">Mirror Image</span>
+    <span class="spell-chip " data-spell="arcanevigor">Arcane Vigor</span>
+    <span class="spell-chip " data-spell="shatter">Shatter ★novo</span>
   </div>
 
-  <div class="spell-level-header">Nível 1 — 6 spells · 4 slots/dia</div>
+  <div class="spell-level-header">Nível 1 — 7 spells · 4 slots/dia</div>
   <div class="spell-chips">
-    <span class="spell-chip">Mage Armor</span>
-    <span class="spell-chip">Shield</span>
-    <span class="spell-chip ritual">Detect Magic ✦Ritual</span>
-    <span class="spell-chip ritual">Identify ✦Ritual</span>
-    <span class="spell-chip obojima">Pacify Person ✦Obojima</span>
-    <span class="spell-chip obojima">Swallow Magic ✦Obojima</span>
+    <span class="spell-chip " data-spell="magearmor">Mage Armor</span>
+    <span class="spell-chip " data-spell="shield">Shield</span>
+    <span class="spell-chip ritual" data-spell="detectmagic">Detect Magic ✦Ritual</span>
+    <span class="spell-chip ritual" data-spell="identify">Identify ✦Ritual</span>
+    <span class="spell-chip obojima" data-spell="pacifyperson">Pacify Person ✦Obojima</span>
+    <span class="spell-chip obojima" data-spell="swallowmagic">Swallow Magic ✦Obojima</span>
+    <span class="spell-chip obojima" data-spell="duplicate">Duplicate ✦Obojima</span>
   </div>
 
   <div class="spell-level-header">Always Prepared — subclasse</div>
   <div class="spell-chips">
-    <span class="spell-chip always">Find Familiar ✦Ritual · Origami Mage</span>
+    <span class="spell-chip always" data-spell="findfamiliar">Find Familiar ✦Ritual · Origami Mage</span>
   </div>
 
-  <div class="note coral" style="margin-top:8px;">
-    <strong>Extras a chorar pro mestre 🥹</strong> —
-    <span class="spell-chip extra" style="display:inline;border:none;background:none;color:var(--coral);">Duplicate (Obojima)</span>
-    <span class="spell-chip extra" style="display:inline;border:none;background:none;color:var(--coral);">Gift (Obojima)</span>
-    — narrativa: glifos ancestrais encontrados em escavação da AHA
-  </div>
 </div>
 
-<!-- ====== BACKGROUND ====== -->
-<div class="divider"><div class="divider-line"></div><span class="divider-gem">✦</span><span class="divider-title">Background — Apprentice of AHA</span><span class="divider-gem">✦</span><div class="divider-line"></div></div>
-
-<div class="box">
-  <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
-    <div>
-      <div style="font-size:11px;font-weight:600;font-family:'Cinzel',serif;letter-spacing:0.08em;color:var(--ink-muted);margin-bottom:6px;text-transform:uppercase;">Proficiências</div>
-      <div class="skill-row"><span class="skill-mod mod-prof">+7</span><span class="skill-name">History (INT)</span></div>
-      <div class="skill-row"><span class="skill-mod mod-prof">+7</span><span class="skill-name">Investigation (INT)</span></div>
-      <div class="skill-row"><span style="font-size:12px;color:var(--ink-muted);">Tool:</span><span class="skill-name" style="margin-left:8px;">Calligrapher's Supplies</span></div>
-    </div>
-    <div>
-      <div style="font-size:11px;font-weight:600;font-family:'Cinzel',serif;letter-spacing:0.08em;color:var(--ink-muted);margin-bottom:6px;text-transform:uppercase;">Feature</div>
-      <div style="font-size:13px;color:var(--ink-soft);line-height:1.5;"><strong>Wise Reputation</strong> — Conhece intelectuais e mentes criativas pelos vilarejos de Obojima graças ao tempo em campo com a AHA.</div>
-      <div style="margin-top:8px;font-size:12px;color:var(--ink-muted);">Equipamento: Explorer's Pack · 5 velas · Pá · Apito · Diário antigo · 13 gold flowers</div>
-    </div>
-  </div>
-  <div class="note gold" style="margin-top:10px;">
-    <strong>Origin Feat — Lucky:</strong> 3 Luck Points por Long Rest (= prof +3). Gasta 1 ponto para dar Advantage em qualquer D20 Test ou impor Disadvantage num ataque de inimigo.
-  </div>
 </div>
-
 <!-- FOOTER -->
 <div class="footer">
   <span class="footer-text">Chakka Dara · Blue Dara Origami Mage · Obojima: Tales from the Tall Grass</span>
@@ -1136,11 +1257,199 @@ body::before {
     <line x1="2" y1="20" x2="38" y2="20" stroke="#c9a84c" stroke-width="0.5"/>
     <line x1="20" y1="2" x2="20" y2="38" stroke="#c9a84c" stroke-width="0.5"/>
   </svg>
-  <span class="footer-text">Nível 6 · Prof. +3 · Lucky ✦ Observant</span>
+  <span class="footer-text">Nível 7 · Prof. +3 · Lucky ✦ Observant</span>
 </div>
 
 </div><!-- paper-inner -->
 </div><!-- paper -->
 </div><!-- page -->
+<div class="modal-back" id="spell-modal"><div class="modal"><button class="close" aria-label="Fechar">×</button><div class="modal-content"></div></div></div>
+<div class="toast" id="toast"></div>
+<script>
+/* ============ Chakka Dara — ficha interativa (nível 7) ============ */
+(function () {
+  var STORE = 'chakka-dara-ficha-v7';
+  var PREP_MAX = 11;
+
+  /* ---------- Magias: resumos mecânicos (conferir no livro em caso de dúvida) ---------- */
+  var SPELLS = {
+    task: { name: 'Task', lvl: 0, school: 'Transmutação', src: 'obojima', time: 'Ação', range: '15 pés', dur: 'Até 1 hora', comp: 'S',
+      desc: ['Com um gesto, você realiza à distância uma tarefa pequena e simples: virar a página de um livro, passar manteiga no pão, esquentar uma xícara de chá.',
+             'A tarefa não pode causar efeito nocivo a uma criatura e precisa ser algo que você faria sem magia. Falha se o alvo tiver cobertura total.',
+             'Até 3 tarefas ativas ao mesmo tempo; dispensar uma custa uma Bonus Action.'] },
+    jolt: { name: 'Jolt', lvl: 0, school: 'Evocação', src: 'obojima', time: 'Ação', range: '30 pés', dur: 'Instantânea', comp: 'V, S',
+      desc: ['Ataque mágico à distância (+7): <b>2d8 de dano elétrico</b>.',
+             'Ou: mira numa máquina em condições de funcionar e a liga por 18 segundos, como se estivesse habitada por um espírito.'],
+      higher: 'Dano sobe para 3d8 no nível 11 e 4d8 no nível 17.' },
+    dancinglights: { name: 'Dancing Lights', lvl: 0, school: 'Ilusão', time: 'Ação', range: '120 pés', dur: '1 minuto', conc: true, comp: 'V, S, M',
+      desc: ['Cria até 4 luzes do tamanho de tochas (ou junta as 4 numa forma vagamente humanoide Média), cada uma com luz fraca em 10 pés.',
+             'Bonus Action: move as luzes até 60 pés; elas precisam ficar a até 20 pés umas das outras e dentro do alcance.'] },
+    message: { name: 'Message', lvl: 0, school: 'Transmutação', time: 'Ação', range: '120 pés', dur: '1 rodada', comp: 'S, M',
+      desc: ['Você sussurra uma mensagem para uma criatura no alcance; só ela ouve e pode responder com um sussurro que só você ouve.',
+             'Atravessa objetos sólidos se você conhecer o alvo e souber que ele está do outro lado. Silêncio mágico, 1 pé de pedra/metal ou chumbo fino bloqueiam.'] },
+
+    magearmor: { name: 'Mage Armor', lvl: 1, school: 'Abjuração', time: 'Ação', range: 'Toque', dur: '8 horas', comp: 'V, S, M',
+      desc: ['Criatura voluntária sem armadura passa a ter <b>CA 13 + DEX</b> (Chakka: 15).', 'Termina se o alvo vestir armadura.'] },
+    shield: { name: 'Shield', lvl: 1, school: 'Abjuração', time: 'Reação (quando é atingida por ataque ou alvo de Magic Missile)', range: 'Pessoal', dur: '1 rodada', comp: 'V, S',
+      desc: ['<b>+5 na CA</b> até o início do seu próximo turno, inclusive contra o ataque que disparou a reação.', 'Você não toma dano de Magic Missile nesse período.'] },
+    detectmagic: { name: 'Detect Magic', lvl: 1, school: 'Adivinhação', ritual: true, conc: true, time: 'Ação ou Ritual', range: 'Pessoal', dur: '10 minutos', comp: 'V, S',
+      desc: ['Você sente a presença de efeitos mágicos a até 30 pés.', 'Pode usar uma ação para ver uma aura fraca em criaturas ou objetos mágicos visíveis e saber a escola de magia, se houver.',
+             'Bloqueado por 1 pé de pedra/terra/madeira, 1 polegada de metal ou chumbo fino.'] },
+    identify: { name: 'Identify', lvl: 1, school: 'Adivinhação', ritual: true, time: '1 minuto ou Ritual', range: 'Toque', dur: 'Instantânea', comp: 'V, S, M (pérola de 100 PO)',
+      desc: ['Você toca um objeto e aprende suas propriedades mágicas, como usá-las, se exige sintonização e quantas cargas tem.', 'Também revela magias que estejam afetando o objeto ou uma criatura tocada.'] },
+    pacifyperson: { name: 'Pacify Person', lvl: 1, school: 'Encantamento', src: 'obojima', conc: true, time: 'Ação', range: '60 pés', dur: '1 minuto', comp: 'V, S, M (pena de gaivota)',
+      desc: ['Um humanoide visível faz teste de <b>WIS (CD 15)</b>. Se falhar, fica pacificado: não pode atacar, causar dano a outra criatura nem lançar magia que afete um inimigo.',
+             'Repete o teste no fim de cada turno dele, encerrando o efeito se passar.'],
+      higher: '+1 humanoide por nível de slot acima do 1º (todos a até 30 pés uns dos outros).' },
+    swallowmagic: { name: 'Swallow Magic', lvl: 1, school: 'Transmutação', src: 'obojima', time: 'Reação (quando uma magia de outra criatura falha em te afetar)', range: 'Pessoal', dur: 'Instantânea', comp: 'S',
+      desc: ['Você morde os fios de magia que sobraram no ar e escolhe um efeito:',
+             '• Recupera <b>1d4 + 4</b> PV.<br>• +15 pés de deslocamento até o fim do seu próximo turno.<br>• Uma vez até o fim do seu próximo turno, soma 1d4 a um teste de atributo.'] },
+    ragefulnimbus: { name: 'Rageful Nimbus', lvl: 2, school: 'Evocação', src: 'obojima', time: 'Bonus Action', range: '60 pés', dur: '1 minuto', comp: 'V, S, M (gota d\'água)',
+      desc: ['Uma nuvenzinha branca e fofa aparece sobre uma criatura no alcance (pode ser você) e a segue.',
+             'Quando o alvo toma dano de uma criatura hostil que você vê, a até 60 pés dele, você pode usar sua <b>reação</b> para um ataque mágico à distância da nuvem (+7): <b>2d8 elétrico</b>.'],
+      higher: '+1d8 a cada dois níveis de slot acima do 2º.' },
+    mirrorimage: { name: 'Mirror Image', lvl: 2, school: 'Ilusão', time: 'Ação', range: 'Pessoal', dur: '1 minuto', comp: 'V, S',
+      desc: ['Três duplicatas ilusórias suas aparecem no seu espaço e se movem junto com você.',
+             'Quando uma criatura te ataca, role um d6 para cada duplicata restante; com 3 ou mais, o ataque acerta uma duplicata, que é destruída. Criaturas que não dependem da visão (Blindsight, Truesight) ignoram as imagens.'] },
+    arcanevigor: { name: 'Arcane Vigor', lvl: 2, school: 'Abjuração', time: 'Bonus Action', range: 'Pessoal', dur: 'Instantânea', comp: 'V, S',
+      desc: ['Você gasta 1 ou 2 Dados de Vida (d6) não usados, rola e recupera PV igual ao resultado <b>+ 4</b>.'],
+      higher: '+1 Dado de Vida possível por nível de slot acima do 2º.' },
+    counterspell: { name: 'Counterspell', lvl: 3, school: 'Abjuração', time: 'Reação (ao ver uma criatura a até 60 pés lançar magia)', range: '60 pés', dur: 'Instantânea', comp: 'S',
+      desc: ['A criatura faz um teste de resistência de <b>CON (CD 15)</b>. Se falhar, a magia se dissipa sem efeito e a ação é desperdiçada; o slot dela não é gasto.'] },
+    dispelmagic: { name: 'Dispel Magic', lvl: 3, school: 'Abjuração', time: 'Ação', range: '120 pés', dur: 'Instantânea', comp: 'V, S',
+      desc: ['Escolha uma criatura, objeto ou efeito mágico: magias de nível 3 ou menor nele terminam.',
+             'Para cada magia de nível 4+, faça um teste de INT (+4) contra CD 10 + nível da magia; se passar, ela termina.'],
+      higher: 'Termina automaticamente magias de nível igual ou menor ao slot usado.' },
+    tinyhut: { name: "Leomund's Tiny Hut", lvl: 3, school: 'Evocação', ritual: true, time: '1 minuto ou Ritual', range: 'Pessoal (domo de 10 pés)', dur: '8 horas', comp: 'V, S, M',
+      desc: ['Um domo de força imóvel surge à sua volta. Cabem você e até 9 criaturas Médias ou menores.',
+             'Criaturas e objetos de fora não atravessam (os que estavam dentro saem e entram livremente). Magias não passam. Dentro, clima agradável; você escolhe se o domo é opaco por fora.',
+             'Termina se você sair dele.'] },
+    removecurse: { name: 'Remove Curse', lvl: 3, school: 'Abjuração', time: 'Ação', range: 'Toque', dur: 'Instantânea', comp: 'V, S',
+      desc: ['Todas as maldições que afetam uma criatura ou objeto tocado terminam.', 'Num item mágico amaldiçoado, quebra a sintonização do dono para que ele possa se livrar do item, mas a maldição do item permanece.'] },
+    fly: { name: 'Fly', lvl: 3, school: 'Transmutação', conc: true, time: 'Ação', range: 'Toque', dur: '10 minutos', comp: 'V, S, M (pena de asa)',
+      desc: ['Uma criatura voluntária ganha <b>deslocamento de voo de 60 pés</b> e pode pairar.', 'Se a magia acabar no ar, o alvo cai (a não ser que consiga evitar).'],
+      higher: '+1 criatura por nível de slot acima do 3º.' },
+    hypnoticpattern: { name: 'Hypnotic Pattern', lvl: 3, school: 'Ilusão', conc: true, time: 'Ação', range: '120 pés', dur: '1 minuto', comp: 'S, M',
+      desc: ['Um padrão de cores hipnótico preenche um cubo de 30 pés. Cada criatura que o vê faz teste de <b>WIS (CD 15)</b>.',
+             'Se falhar: fica <b>Charmed</b> e <b>Incapacitated</b>, com deslocamento 0.',
+             'O efeito termina para a criatura se ela tomar dano ou se alguém usar uma ação para sacudi-la.'] },
+    bestowcurse: { name: 'Bestow Curse', lvl: 3, school: 'Necromancia', conc: true, time: 'Ação', range: 'Toque', dur: '1 minuto', comp: 'V, S',
+      desc: ['O alvo tocado faz teste de <b>WIS (CD 15)</b>. Se falhar, escolha uma maldição:',
+             '• Desvantagem em testes de atributo e de resistência de um atributo.<br>• Desvantagem em ataques contra você.<br>• No início de cada turno, faz teste de WIS; se falhar, perde a ação.<br>• Seus ataques e magias causam +1d8 necrótico nele.'],
+      higher: 'Slot 4: dura 10 min · 5–6: 8 h · 7–8: 24 h · 9: até ser dissipada. Com slot 5+, não exige concentração.' },
+    findfamiliar: { name: 'Find Familiar', lvl: 1, school: 'Conjuração', ritual: true, always: true, time: '1 hora ou Ritual', range: '10 pés', dur: 'Instantânea', comp: 'V, S, M (10 PO de incenso e ervas, consumidos)',
+      desc: ['Invoca um familiar em forma de animal pequeno. <b>Origami Mage:</b> ele é um construto de papel, imune a veneno e psíquico, com as habilidades Camouflage, Last Resort e Reconnaissance.',
+             'Telepatia a até 100 pés; Bonus Action para ver e ouvir pelos sentidos dele. Pode entregar suas magias de toque.',
+             'Sempre preparada (não conta no limite de 11).'] },
+    duplicate: { name: 'Duplicate', lvl: 1, school: 'Conjuração', src: 'obojima', time: 'Ação', range: '5 pés', dur: '1 hora', comp: 'S, M (pó de cobre e cera)',
+      desc: ['Cria uma réplica exata de um objeto visível de até 25 lb. Funciona como o original, exceto pelas propriedades mágicas. Some ao fim da magia.',
+             'Uma criatura pode usar uma ação para examinar: teste de INT (Investigation) contra CD 15 revela a cópia.'],
+      higher: 'Slot 2–3: 8 horas · slot 4+: 24 horas.' },
+    shatter: { name: 'Shatter', lvl: 2, school: 'Evocação', time: 'Ação', range: '60 pés', dur: 'Instantânea', comp: 'V, S, M (lasca de mica)',
+      desc: ['Um estrondo ensurdecedor explode numa esfera de 10 pés. Cada criatura na área faz teste de <b>CON (CD 15)</b>: <b>3d8 de dano trovejante</b> se falhar, metade se passar.',
+             'Criaturas feitas de material inorgânico (pedra, cristal, metal) têm <b>desvantagem</b> no teste. Objetos não carregados na área também tomam o dano.'],
+      higher: '+1d8 por nível de slot acima do 2º.' },
+    summonconstruct: { name: 'Summon Construct', lvl: 4, school: 'Conjuração', conc: true, time: 'Ação', range: '90 pés', dur: '1 hora', comp: 'V, S, M (caixa com tranca de 400+ PO, não consumida)',
+      desc: ['Invoca o espírito de um construto, uma estátua animada com a aparência que você quiser (combinar com o mestre: <i>de papel?</i>). É aliado, age logo depois de você e obedece comandos de voz sem gastar sua ação; sem comando, usa Dodge.',
+             '<b>No 4º círculo:</b> CA 17 · 40 PV · deslocamento 30 pés · <b>2 Slams</b> por turno (+7, 1d8 + 8 de concussão).',
+             'Escolha o material:<br>• <b>Argila:</b> reação ao tomar dano de uma criatura: Slam nela.<br>• <b>Metal:</b> quem o acerta corpo a corpo (ou está agarrado a ele) toma 1d10 de fogo.<br>• <b>Pedra:</b> criatura que começa o turno a até 10 pés faz teste de WIS (CD 15) ou fica sem ataques de oportunidade e com metade do deslocamento até o próximo turno.',
+             'Some ao chegar a 0 PV ou quando a magia acaba.'],
+      higher: 'Use o nível do slot no bloco: CA +1 e dano +1 por nível; +15 PV por nível acima do 4º; ataques = metade do nível.' },
+  };
+
+  /* ---------- estado ---------- */
+  var DEFAULT_PREP = ['magearmor','shield','pacifyperson','ragefulnimbus','mirrorimage','shatter','counterspell','dispelmagic','fly','hypnoticpattern','summonconstruct'];
+  var state = { used: {}, prep: {}, tab: 'atributos' };
+  DEFAULT_PREP.forEach(function (k) { state.prep[k] = true; });
+  try { var raw = localStorage.getItem(STORE); if (raw) { var s = JSON.parse(raw); state.used = s.used || {}; if (s.prep) state.prep = s.prep; state.tab = s.tab || 'atributos'; } } catch (e) {}
+  function save() { try { localStorage.setItem(STORE, JSON.stringify(state)); } catch (e) {} }
+
+  /* ---------- contadores ---------- */
+  function counters(key) { return document.querySelectorAll('.pips[data-counter="' + key + '"]'); }
+  function render(key) {
+    counters(key).forEach(function (el) {
+      var max = +el.dataset.max, used = Math.min(state.used[key] || 0, max), gold = el.dataset.style === 'gold';
+      if (el.children.length !== max) {
+        el.innerHTML = '';
+        for (var i = 0; i < max; i++) { var p = document.createElement('div'); p.className = 'pip'; p.dataset.i = i; el.appendChild(p); }
+      }
+      Array.prototype.forEach.call(el.children, function (p, i) {
+        var on = i < max - used;
+        p.className = 'pip ' + (on ? 'on' : 'off') + (gold ? ' gold' : '');
+        p.title = on ? 'Disponível (clique para gastar)' : 'Gasto (clique para recuperar)';
+      });
+      var c = el.parentElement.querySelector('.count[data-for="' + key + '"]');
+      if (c) c.textContent = (max - used) + '/' + max;
+    });
+  }
+  var keys = {};
+  document.querySelectorAll('.pips[data-counter]').forEach(function (el) { keys[el.dataset.counter] = +el.dataset.max; });
+  Object.keys(keys).forEach(render);
+  document.addEventListener('click', function (e) {
+    var p = e.target.closest('.pips[data-counter] .pip');
+    if (!p) return;
+    var el = p.parentElement, key = el.dataset.counter, max = +el.dataset.max, used = state.used[key] || 0;
+    state.used[key] = p.classList.contains('on') ? Math.min(max, used + 1) : Math.max(0, used - 1);
+    save(); render(key);
+  });
+
+  /* ---------- descansos ---------- */
+  var toastEl = document.getElementById('toast'), toastT;
+  function toast(msg) { toastEl.innerHTML = msg; toastEl.classList.add('show'); clearTimeout(toastT); toastT = setTimeout(function () { toastEl.classList.remove('show'); }, 3800); }
+  document.getElementById('btn-long').addEventListener('click', function () {
+    state.used = {}; save(); Object.keys(keys).forEach(render);
+    toast('🌙 <b>Long Rest</b> — slots, Luck, origamis, talismãs e Arcane Recovery restaurados!');
+  });
+  document.getElementById('btn-short').addEventListener('click', function () {
+    var ar = (state.used.arcaneRecovery || 0) === 0;
+    toast('☕ <b>Short Rest</b> — Memorize Spell: pode trocar 1 magia preparada.' + (ar ? '<br>Arcane Recovery disponível: recupere até 4 níveis de slots (nenhum de nível 6+).' : ''));
+  });
+
+  /* ---------- abas ---------- */
+  function showTab(t) {
+    document.querySelectorAll('.tab-btn').forEach(function (b) { b.classList.toggle('active', b.dataset.tab === t); });
+    document.querySelectorAll('.panel').forEach(function (p) { p.classList.toggle('active', p.id === 'panel-' + t); });
+    state.tab = t; save();
+  }
+  document.querySelectorAll('.tab-btn').forEach(function (b) { b.addEventListener('click', function () { showTab(b.dataset.tab); window.scrollTo({ top: document.querySelector('.toolbar').offsetTop, behavior: 'smooth' }); }); });
+  showTab(document.getElementById('panel-' + state.tab) ? state.tab : 'atributos');
+
+  /* ---------- magias preparadas ---------- */
+  function prepCount() { return Object.keys(state.prep).filter(function (k) { return state.prep[k] && SPELLS[k] && !SPELLS[k].always && SPELLS[k].lvl > 0 && !SPELLS[k].extra; }).length; }
+  function renderPrep() {
+    document.querySelectorAll('.spell-chip[data-spell]').forEach(function (c) { c.classList.toggle('prepared', !!state.prep[c.dataset.spell]); });
+    var n = prepCount();
+    document.querySelectorAll('.prep-counter').forEach(function (el) { el.textContent = n + '/' + PREP_MAX + ' preparadas'; el.style.color = n > PREP_MAX ? 'var(--coral)' : ''; });
+  }
+  renderPrep();
+
+  /* ---------- modal ---------- */
+  var back = document.getElementById('spell-modal'), box = back.querySelector('.modal-content');
+  var lvlName = ['Cantrip', '1º círculo', '2º círculo', '3º círculo', '4º círculo'];
+  function openSpell(key) {
+    var s = SPELLS[key]; if (!s) return;
+    var tags = (s.src === 'obojima' ? '<span class="tag obo">OBOJIMA</span> ' : '') + (s.conc ? '<span class="tag conc">CONCENTRAÇÃO</span> ' : '') + (s.ritual ? '<span class="tag rit">RITUAL</span>' : '');
+    var html = '<h3>' + s.name + '</h3><div class="sub">' + lvlName[s.lvl] + ' · ' + s.school + '</div>' +
+      '<div class="meta"><b>TEMPO</b><span>' + s.time + '</span><b>ALCANCE</b><span>' + s.range + '</span><b>DURAÇÃO</b><span>' + (s.conc ? 'Concentração, até ' : '') + s.dur + '</span><b>COMP.</b><span>' + s.comp + '</span></div>' +
+      '<div class="body">' + s.desc.map(function (d) { return '<p>' + d + '</p>'; }).join('') +
+      (s.higher ? '<p class="higher"><b>Em níveis maiores:</b> ' + s.higher + '</p>' : '') + '</div>' +
+      '<div class="actions">' + tags;
+    if (s.lvl > 0 && !s.always && !s.extra) {
+      html += '<button class="rest-btn ' + (state.prep[key] ? 'long' : 'short') + '" id="prep-toggle" style="margin-left:auto">' + (state.prep[key] ? '★ Preparada — desmarcar' : '☆ Marcar como preparada') + '</button>';
+    }
+    if (s.extra) html += '<span style="margin-left:auto;font-size:12px;color:var(--coral);font-style:italic">Pendente de aprovação do mestre</span>';
+    html += '</div>';
+    box.innerHTML = html;
+    var t = document.getElementById('prep-toggle');
+    if (t) t.addEventListener('click', function () { state.prep[key] = !state.prep[key]; save(); renderPrep(); openSpell(key); });
+    back.classList.add('open');
+  }
+  document.addEventListener('click', function (e) {
+    var c = e.target.closest('[data-spell]'); if (c) { openSpell(c.dataset.spell); return; }
+    if (e.target === back || e.target.closest('.modal .close')) back.classList.remove('open');
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') back.classList.remove('open'); });
+})();
+</script>
 </body>
 </html>
